@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+@import "tailwindcss";
+
+/* ── Professional Navy Palette ───────────────────────────────
+   --navy-900  #0F1F35   deep navy       (headings)
+   --navy-700  #1E3A5F   primary navy    (buttons, active)
+   --navy-500  #4A7FA5   steel blue      (labels, secondary)
+   --navy-200  #D0DFF0   soft blue-grey  (borders)
+   --white     #FFFFFF   pure white      (surfaces)
+   --off-white #F5F8FC   page background
+──────────────────────────────────────────────────────────── */
+
+:root {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #0F1F35;
+  background-color: #F5F8FC;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: #F5F8FC;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.form-input {
+  width: 100%;
+  border-radius: 0.85rem;
+  border: 1px solid #D0DFF0;
+  background: #FFFFFF;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-input:focus {
+  border-color: #1E3A5F;
+  box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.14);
+}
+
+.btn-primary {
+  border-radius: 999px;
+  border: none;
+  background: #1E3A5F;
+  padding: 0.6rem 1.1rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: #0F1F35;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(30, 58, 95, 0.28);
+}
+
+.btn-secondary {
+  border-radius: 999px;
+  border: 1px solid #D0DFF0;
+  background: #FFFFFF;
+  padding: 0.6rem 1.1rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #1E3A5F;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-secondary:hover {
+  border-color: #4A7FA5;
+  background-color: #F5F8FC;
+}
+
+.btn-primary:disabled,
+.btn-secondary:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.card-glass {
+  border: 1px solid #D0DFF0;
+  background: #FFFFFF;
+  box-shadow: 0 4px 20px rgba(15, 31, 53, 0.07);
+}
+
+.preview-shell {
+  background-color: #F5F8FC;
+  border: 1px solid #D0DFF0;
+}
+
+.resume-paper {
+  width: 210mm;
+  min-height: 297mm;
+  box-shadow: 0 8px 35px rgba(15, 31, 53, 0.16);
+}
+
+@media (max-width: 1200px) {
+  .resume-paper {
+    width: 100%;
+    min-height: auto;
+  }
+}
+
+.dark .card-glass {
+  border-color: rgba(30, 58, 95, 0.40);
+  background: rgba(10, 22, 45, 0.85);
+}
+
+.dark .form-input {
+  border-color: #1E3A5F;
+  background: #0A1628;
+  color: #E2EBF5;
+}
+
+.dark .btn-secondary {
+  border-color: #1E3A5F;
+  background: #0F1F35;
+  color: #E2EBF5;
+}
+
+.dark .btn-secondary:hover {
+  border-color: #4A7FA5;
+  background: #1E3A5F;
+}
+
+/* ── Print / PDF Export ────────────────────────────────────── */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body {
+    width: 210mm;
+    height: 297mm;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: #ffffff !important;
+  }
+
+  body > *:not(#resume-print-target) {
+    display: none !important;
+  }
+
+  #resume-print-target {
+    position: relative;
+    inset: auto;
+    width: 210mm;
+    height: 297mm;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 10mm;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  #resume-print-target .resume-print-frame {
+    width: 190mm;
+    height: 277mm;
+    overflow: hidden;
+  }
+
+  #resume-print-target .resume-paper {
+    box-shadow: none !important;
+    width: 190mm !important;
+    min-height: auto !important;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+}
